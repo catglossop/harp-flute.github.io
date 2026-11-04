@@ -150,12 +150,25 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
-          <!-- TODO: abstract. -->
           <p>
-            [Abstract paragraph 1.]
-          </p>
-          <p>
-            [Abstract paragraph 2.]
+            Real-world robot policies must operate in unseen settings and perform tasks beyond
+            the support of their pretraining data. While scaling up pretraining has enabled broadly
+            capable robot policies, learning autonomously from experience allows policies to continually
+            improve as they encounter new scenarios. A central challenge to achieving this is incorporating
+            prior knowledge into the learning process, allowing robots to interpret their mistakes and
+            determine how to improve their behavior with the benefit of <strong>hindsight</strong>. To address this,
+            we introduce HARP, a general framework for autonomous improvement of language-conditioned
+            robot policies through hindsight reflection. HARP uses the prior knowledge and semantic
+            reasoning capabilities of a vision-language model to reflect on robot experience, determining which
+            decisions led to successful outcomes, caused failures, or introduced risks even when no failure occurred.
+            This feedback is converted into subtask-level corrections, aligned with an overall task strategy. These
+            corrections supervise ongoing updates to a high-level policy, improving its ability to guide the
+            language-conditioned policy through subsequent interactions. To incorporate prior-knowledge guidance
+            at inference time, we apply best-of-N using a VLM-based <strong>foresight</strong> critic, which we term
+            FLUTE, that judges the policy's outputs and selects the most promising candidate. We instantiate
+            HARP and FLUTE for autonomous driving. Combined, they yield a <strong>7.7% improvement</strong>
+            over the base policy in driving performance on a challenging subset of the Bench2Drive benchmark and a
+            <strong>19.4% improvement</strong> on a subset of the Fail2Drive benchmark.
           </p>
         </div>
       </div>
@@ -171,7 +184,7 @@
     <!-- Method. -->
     <div class="columns is-centered">
       <div class="column is-full-width">
-        <h2 class="title is-3">HARP</h2>
+        <h2 class="title is-3">Overview</h2>
 
         <!-- TODO: overview figure, e.g. ./static/images/overview.png -->
         <div class="placeholder placeholder-figure">Figure: method overview</div>
@@ -180,12 +193,30 @@
         <div class="content has-text-justified">
           <!-- TODO: method summary and contributions. -->
           <p>
-            [Method summary.]
+            To succeed in the real world, robot policies must be able adapt to unexpected scenarios 
+            that are not present in their training distribution. This requires policies to learn from 
+            their own experience instead of solely relying on human-collected data. In this work, we 
+            show that pretrained Vision-Language Models (VLMs) can leverage the prior knowledge and 
+            semantic reasoning capabilities to autonomously improve robot policies.
+
+            To that end, we introduce two approaches for refining robot policies using pretrained VLMs: 
+            Hindsight-guided Adaptation for Robot Policies (HARP), a framework for autonomously improving 
+            VLA policies through hindsight reflection, and Foresight-guided Language-action Utility for 
+            Test-time Evaluation (FLUTE), the test-time counterpart of HARP.
+
+            HARP and FLUTE achieve autonomous improvement without requiring human labeling or intervention. 
+            As a result, we can provide dense, natural language feedback on robot policy rollouts in a
+            uniquely scalable fashion.
           </p>
           <ul>
-            <li>[Contribution 1]</li>
-            <li>[Contribution 2]</li>
-            <li>[Contribution 3]</li>
+            <li> HARP converts VLM hindsight feedback into subtask-level supervision to adapt policies 
+              during interaction. Through these hindsight corrections, HARP can guide a policy to improve 
+              from its experience.</li>
+            <li> FLUTE uses a VLM critic to evaluate the potential outcomes of proposed actions 
+              and select between the high-level policy's outputs at test-time.</li>
+            <li> In combination, HARP and FLUTE are highly complementary: HARP can change the high-level policy's 
+              output distribution, but cannot verify how the low-level policy will respond at test-time, whereas 
+              FLUTE is limited by the high-level policy's output distribution but can evaluate its outputs.</li>
           </ul>
         </div>
 
@@ -194,20 +225,28 @@
         <div class="placeholder placeholder-figure">Figure: hindsight reflection examples</div>
         <div class="content has-text-justified">
           <p>
-            [How hindsight reflection works.]
+            To determine where the policy needs to improve, the policy is deployed in a scenario and collects 
+            experience that demonstrates its current behaviors. We provide this experience to an off-the-shelf VLM,
+            which grades the policy's behavior at each action chunk and produces corrections for risky or bad behaviors
+            in the form of relabeled subtasks. We use this relabeled experience to fine-tune the high-level policy, 
+            inducing new, more effective behaviors and strengthening good behaviors already present in the policy.
           </p>
         </div>
         <!--/ Hindsight reflection. -->
 
-        <!-- Autonomous improvement. -->
-        <h3 class="title is-4">Autonomous Improvement</h3>
+        <!-- Foresight Evaluation. -->
+        <h3 class="title is-4">Foresight Evaluation</h3>
         <div class="placeholder placeholder-figure">Figure: autonomous improvement pipeline</div>
         <div class="content has-text-justified">
           <p>
-            [How the policy is improved from reflected data.]
+            While HARP can introduce and reinforce certain behaviors, it cannot guarantee those behaviors are selected
+            at test-time. To resolve this issue, we use a VLM critic to evaluate several language-action candidates and
+            select the action to be executed. Specifically, we prompt the VLM to independently predict six criteria for 
+            each candidate. We utilize a linear combination of these scores to obtain a reward, and select the 
+            maximum-reward option across candidates.
           </p>
         </div>
-        <!--/ Autonomous improvement. -->
+        <!--/ Foresight Evaluation. -->
       </div>
     </div>
     <!--/ Method. -->
@@ -228,6 +267,10 @@
         <div class="content has-text-justified">
           <p>
             [Experimental setup: robot, tasks, baselines.]
+            We instantiate HARP and FLUTE for autonomous driving, where decisions about yielding, passing, 
+            and responding to obstacles or other agents early on can significantly affect downstream outcomes.
+            We evaluate HARP with and without FLUTE on challenging subsets of Bench2Drive and Fail2Drive, 
+            comparing against the base policy and several behavior cloning and online adaptation baselines.
           </p>
         </div>
 
@@ -244,6 +287,10 @@
         <div class="content has-text-justified">
           <p>
             [Results discussion.]
+            FLUTE and HARP can independently achieve improvements over base policy performance on the Bench2Drive subset.
+            In combination, we see a performance improvement over either method alone, increasing the average driving 
+            score to 73.8. On the Fail2Drive subset, the combination of HARP and FLUTE results in a 12.3-point improvement 
+            to the policy.
           </p>
         </div>
         <!--/ Experiment 1. -->
@@ -257,6 +304,8 @@
         <div class="content has-text-justified">
           <p>
             [Results discussion.]
+            As an independent autonomous improvement method, HARP with SteerVLA outperforms prior iterative fine-tuning 
+            and reinforcement learning methods on the Bench2Drive subset.
           </p>
         </div>
         <!--/ Experiment 2. -->
