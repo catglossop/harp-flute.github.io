@@ -172,3 +172,34 @@ body {
 .results-carousel .placeholder {
   margin-bottom: 0;
 }
+
+/* Route comparison selectors. */
+.route-picker {
+  margin-bottom: 1rem;
+}
+
+.route-videos {
+  margin-bottom: 2.5rem !important;
+}
+
+.route-video video {
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+}
+
+.route-video-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.route-video-label {
+  font-family: 'Google Sans', sans-serif;
+  font-weight: 600;
+}
+
+.ds-tag {
+  font-variant-numeric: tabular-nums;
+}
