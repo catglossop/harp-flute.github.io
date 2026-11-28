@@ -30,14 +30,20 @@
     });
   }
 
-  function videoCell(label, clip) {
+  // Render LaTeX into el with KaTeX if it loaded; otherwise keep the plain-text fallback.
+  function renderTex(el, tex) {
+    if (window.katex && tex) katex.render(tex, el, { throwOnError: false });
+  }
+
+  function videoCell(cell, clip) {
     var col = document.createElement("div");
     col.className = "column route-video";
     var head = document.createElement("div");
     head.className = "route-video-header";
     var name = document.createElement("span");
     name.className = "route-video-label";
-    name.textContent = label;
+    name.textContent = cell.label;
+    renderTex(name, cell.tex);
     head.appendChild(name);
     if (clip) {
       var ds = document.createElement("span");
@@ -69,7 +75,7 @@
     function render() {
       var row = rows[select.value];
       target.innerHTML = "";
-      cells.forEach(function (c) { target.appendChild(videoCell(c.label, row[c.key])); });
+      cells.forEach(function (c) { target.appendChild(videoCell(c, row[c.key])); });
     }
     select.addEventListener("change", render);
     var defaultIdx = rows.findIndex(function (r) { return r.route === defaultRoute; });
@@ -78,6 +84,9 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".tex[data-tex]").forEach(function (el) {
+      renderTex(el, el.getAttribute("data-tex"));
+    });
     var data = window.ROUTE_VIDEOS;
     if (!data) return;
     setup("base-harp-select", "base-harp-videos", data.baseVsHarp, [
@@ -85,7 +94,7 @@
       { key: "harp", label: "HARP + FLUTE (mixed)" },
     ], "generalization-wall-1097");
     setup("policy-select", "policy-videos", data.policies, [
-      { key: "pi05", label: "π0.5" },
+      { key: "pi05", label: "π0.5", tex: "\\pi^{\\text{AD}}_{0.5}" },
       { key: "steervla", label: "SteerVLA" },
       { key: "mixed", label: "Mixed" },
     ]);
