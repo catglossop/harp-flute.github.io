@@ -61,7 +61,7 @@
     return col;
   }
 
-  function setup(selectId, targetId, rows, cells) {
+  function setup(selectId, targetId, rows, cells, defaultRoute) {
     var select = document.getElementById(selectId);
     var target = document.getElementById(targetId);
     if (!select || !target) return;
@@ -72,7 +72,8 @@
       cells.forEach(function (c) { target.appendChild(videoCell(c.label, row[c.key])); });
     }
     select.addEventListener("change", render);
-    select.value = select.querySelector("option").value;
+    var defaultIdx = rows.findIndex(function (r) { return r.route === defaultRoute; });
+    select.value = defaultIdx >= 0 ? defaultIdx : select.querySelector("option").value;
     render();
   }
 
@@ -82,7 +83,7 @@
     setup("base-harp-select", "base-harp-videos", data.baseVsHarp, [
       { key: "base", label: "Base (mixed)" },
       { key: "harp", label: "HARP + FLUTE (mixed)" },
-    ]);
+    ], "generalization-wall-1097");
     setup("policy-select", "policy-videos", data.policies, [
       { key: "pi05", label: "π0.5" },
       { key: "steervla", label: "SteerVLA" },
