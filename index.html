@@ -19,6 +19,7 @@
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/teaser_anim.css">
   <link rel="icon" href="./static/images/favicon.svg">
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -26,6 +27,7 @@
   <script src="./static/js/bulma-carousel.min.js"></script>
   <script src="./static/js/bulma-slider.min.js"></script>
   <script src="./static/js/index.js"></script>
+  <script defer src="./static/js/teaser_anim.js"></script>
 </head>
 <body>
 
@@ -113,12 +115,17 @@
     <div class="hero-body">
       <!-- Preview / Full video toggle. -->
       <div class="buttons has-addons is-centered video-toggle">
-        <button class="button is-small is-dark is-selected" data-video="teaser-preview">Preview (muted)</button>
+        <button class="button is-small is-dark is-selected" data-video="teaser-anim">Animated overview</button>
+        <button class="button is-small" data-video="teaser-preview">Preview (muted)</button>
         <button class="button is-small" data-video="teaser-full">Full (narrated)</button>
+      </div>
+      <!-- Animated version of the paper's teaser figure (static/js/teaser_anim.js). -->
+      <div id="teaser-anim" class="teaser-video">
+        <div class="harp-teaser" data-img-root="./static/images/teaser/"></div>
       </div>
       <!-- TODO: add ./static/videos/teaser_preview.mp4 and ./static/videos/teaser_full.mp4,
            then replace each placeholder div with the commented-out <video> below it. -->
-      <div id="teaser-preview" class="teaser-video">
+      <div id="teaser-preview" class="teaser-video" style="display: none;">
         <div class="placeholder placeholder-video">Teaser video: preview (muted)</div>
         <!--
         <video autoplay muted loop playsinline height="100%">
