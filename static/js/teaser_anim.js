@@ -1,28 +1,13 @@
 /*
- * Animated HARP + FLUTE teaser.
- *
- * Rebuilds results/figures/teaser.pdf as an inline SVG (same 2000x676 layout)
- * and plays it once as a timeline, holding on the final frame. Every visual
- * state is a pure function of the clock `t`:
- *   - elements with data-t="<sec>" fade in at that time (class "on"),
- *   - elements with data-x="<sec>:<class>" gain an extra class at that time,
- *   - TWEENS below drive continuous things (curve morphs, typing, reveals).
- *
- * Usage: <div class="harp-teaser" data-img-root="./static/images/teaser/"></div>
+ * Animated HARP + FLUTE teaser (rebuilds results/figures/teaser.pdf, 2000x676).
+ * Uses the engine in figure_anim.js. Usage:
+ *   <div class="fig-anim" data-figure="teaser" data-img-root="./static/images/teaser/"></div>
  */
 (function () {
   'use strict';
-
-  var END = 21.0; // last element (t=20.1) has finished fading in; the clock stops here
-
-  var C = {
-    gray: '#5f5f5f', light: '#9a9a9a', box: '#bdbdbd',
-    blue: '#6fa8dc', blueDark: '#3d85c6', blueFill: '#cfe2f3',
-    green: '#6aa84f', greenFill: '#d9ead3', greenLabel: '#d4f0cc', greenBright: '#3cc43c',
-    orange: '#f6b26b', orangeDot: '#f39c4a', orangeFill: '#fdf0e2',
-    purple: '#8e7cc3', purpleFill: '#e6e0f2',
-    red: '#e06666',
-  };
+  var F = window.FigureAnim;
+  var C = F.C, rect = F.rect, text = F.text, b = F.b, g = F.g, lerp = F.lerp, ease = F.ease;
+  function photo(root, file, x, y, w, h, stroke) { return F.photo(root, file, x, y, w, h, stroke); }
 
   // ---------- distribution curves (mixtures of Gaussians) ----------
   var BASELINE = 607;
@@ -33,10 +18,6 @@
     { mu: 510, s: 44, a: 25 }, { mu: 664, s: 24, a: 140 }, { mu: 830, s: 36, a: 172 },
   ];
   var FLUTE_SHIFT = 606; // FLUTE chart is the HARP chart shifted right
-
-  function lerp(a, b, p) { return a + (b - a) * p; }
-  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-  function ease(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
 
   function mix(p) {
     return BASE.map(function (b, i) {
@@ -63,34 +44,12 @@
     return linePath(pts) + 'L' + pts[pts.length - 1][0] + ',' + BASELINE + 'L' + pts[0][0] + ',' + BASELINE + 'Z';
   }
 
-  // ---------- SVG markup helpers ----------
-  function rect(x, y, w, h, fill, stroke, sw, extra) {
-    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill +
-      '" stroke="' + stroke + '" stroke-width="' + (sw || 3) + '" ' + (extra || '') + '/>';
-  }
-  function text(x, y, size, content, opts) {
-    opts = opts || {};
-    return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" text-anchor="' + (opts.anchor || 'middle') +
-      '" fill="' + (opts.fill || C.gray) + '" font-weight="' + (opts.weight || 400) + '"' +
-      (opts.italic ? ' font-style="italic"' : '') + (opts.extra || '') + '>' + content + '</text>';
-  }
-  function b(s) { return '<tspan font-weight="700">' + s + '</tspan>'; }
-  function photo(root, file, x, y, w, h, stroke, extra) {
-    return '<image href="' + root + file + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h +
-      '" preserveAspectRatio="xMidYMid slice" ' + (extra || '') + '/>' +
-      rect(x, y, w, h, 'none', stroke, 3.5);
-  }
-  function g(t, inner, cls, extra) {
-    return '<g data-t="' + t + '" class="ht-item ' + (cls || '') + '" ' + (extra || '') + '>' + inner + '</g>';
-  }
-
   function buildSVG(root) {
     var s = [];
     s.push('<svg class="ht-svg" viewBox="0 0 2000 676" xmlns="http://www.w3.org/2000/svg" role="img" ' +
       'aria-label="Animated overview of HARP and FLUTE: a driving policy collides with an adversarial wall; HARP relabels the experience in hindsight to reshape the policy\'s behavior distribution; FLUTE evaluates sampled behaviors with foresight and rejects unsafe ones; the result adapts to out-of-distribution and challenging scenarios.">');
     s.push('<defs><clipPath id="ht-type-clip"><rect id="ht-type-rect" x="418" y="118" width="0" height="56"/></clipPath>' +
-      '<filter id="ht-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"/>' +
-      '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>');
+      F.glowFilter('ht-glow') + '</defs>');
     s.push('<g id="ht-root">');
 
     // ---------------- LEFT: the failure ----------------
@@ -259,64 +218,5 @@
     ];
   }
 
-  // ---------- player (plays once, then holds on the final frame) ----------
-  function init(host) {
-    var root = host.getAttribute('data-img-root') || './static/images/teaser/';
-    host.innerHTML = '<div class="ht-stage">' + buildSVG(root) + '</div>';
-
-    var svg = host.querySelector('svg');
-    var items = Array.prototype.slice.call(svg.querySelectorAll('[data-t]')).map(function (el) {
-      return { el: el, t: parseFloat(el.getAttribute('data-t')), on: false };
-    });
-    var extras = Array.prototype.slice.call(svg.querySelectorAll('[data-x]')).map(function (el) {
-      var parts = el.getAttribute('data-x').split(':');
-      return { el: el, t: parseFloat(parts[0]), cls: parts[1], on: false };
-    });
-    var tweens = makeTweens(svg);
-
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var t = reduce ? END : 0, visible = true, last = null;
-    // Deep link / debugging: page.html#t=12.5 opens frozen at that moment.
-    var hashT = /(?:^#|&)t=([\d.]+)/.exec(location.hash);
-    var frozen = reduce || !!hashT;
-    if (hashT) t = Math.min(parseFloat(hashT[1]), END);
-
-    function render() {
-      items.forEach(function (it) {
-        var on = t >= it.t;
-        if (on !== it.on) { it.el.classList.toggle('on', on); it.on = on; }
-      });
-      extras.forEach(function (x) {
-        var on = t >= x.t;
-        if (on !== x.on) { x.el.classList.toggle(x.cls, on); x.on = on; }
-      });
-      tweens.forEach(function (tw) { tw.fn(clamp01((t - tw.start) / tw.dur)); });
-    }
-
-    function frame(now) {
-      if (last !== null && visible) {
-        t = Math.min(END, t + Math.min(0.1, (now - last) / 1000));
-        render();
-      }
-      last = now;
-      if (t < END) requestAnimationFrame(frame); // stop ticking once finished
-    }
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.15 }).observe(host);
-    }
-
-    // Initial state applied without transitions.
-    host.classList.add('ht-instant');
-    render();
-    void host.offsetWidth;
-    host.classList.remove('ht-instant');
-    if (!frozen) requestAnimationFrame(frame);
-  }
-
-  function boot() {
-    Array.prototype.forEach.call(document.querySelectorAll('.harp-teaser'), init);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  F.define('teaser', { end: 21.0, build: buildSVG, tweens: makeTweens });
 })();
