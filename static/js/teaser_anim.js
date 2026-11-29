@@ -2,8 +2,8 @@
  * Animated HARP + FLUTE teaser.
  *
  * Rebuilds results/figures/teaser.pdf as an inline SVG (same 2000x676 layout)
- * and plays it as a looping, seekable timeline. Every visual state is a pure
- * function of the clock `t`, so pausing / seeking / looping is trivial:
+ * and plays it once as a timeline, holding on the final frame. Every visual
+ * state is a pure function of the clock `t`:
  *   - elements with data-t="<sec>" fade in at that time (class "on"),
  *   - elements with data-x="<sec>:<class>" gain an extra class at that time,
  *   - TWEENS below drive continuous things (curve morphs, typing, reveals).
@@ -13,14 +13,7 @@
 (function () {
   'use strict';
 
-  var DURATION = 25.0;          // full loop length (s)
-  var FADE_OUT = [23.6, 24.4];  // whole figure fades out, then restarts
-  var CHAPTERS = [
-    { label: 'Failure', t: 0.0 },
-    { label: 'HARP<span class="ht-long">: hindsight</span>', t: 5.0 },
-    { label: 'FLUTE<span class="ht-long">: foresight</span>', t: 13.6 },
-    { label: 'Outcomes', t: 18.6 },
-  ];
+  var END = 21.0; // last element (t=20.1) has finished fading in; the clock stops here
 
   var C = {
     gray: '#5f5f5f', light: '#9a9a9a', box: '#bdbdbd',
@@ -263,25 +256,13 @@
         harpFill.setAttribute('d', areaPath(pts));
       } },
       { start: 14.3, dur: 1.0, fn: sweep(fluteLine, fluteFill) },
-      { start: FADE_OUT[0], dur: FADE_OUT[1] - FADE_OUT[0], fn: function (p) {
-        svg.querySelector('#ht-root').style.opacity = String(1 - p);
-      } },
     ];
   }
 
-  // ---------- player ----------
+  // ---------- player (plays once, then holds on the final frame) ----------
   function init(host) {
     var root = host.getAttribute('data-img-root') || './static/images/teaser/';
-    host.innerHTML =
-      '<div class="ht-stage">' + buildSVG(root) + '</div>' +
-      '<div class="ht-controls">' +
-      '<button type="button" class="ht-btn ht-play" aria-label="Pause animation">' +
-      '<span class="ht-ico-pause">&#10073;&#10073;</span><span class="ht-ico-play">&#9654;</span></button>' +
-      '<div class="ht-track"><div class="ht-progress"></div>' +
-      CHAPTERS.map(function (c, i) {
-        return '<button type="button" class="ht-chapter' + (c.t / DURATION > 0.7 ? ' ht-chapter-end' : '') + '" data-i="' + i + '" style="left:' + (100 * c.t / DURATION) + '%">' + c.label + '</button>';
-      }).join('') +
-      '</div></div>';
+    host.innerHTML = '<div class="ht-stage">' + buildSVG(root) + '</div>';
 
     var svg = host.querySelector('svg');
     var items = Array.prototype.slice.call(svg.querySelectorAll('[data-t]')).map(function (el) {
@@ -292,15 +273,13 @@
       return { el: el, t: parseFloat(parts[0]), cls: parts[1], on: false };
     });
     var tweens = makeTweens(svg);
-    var progress = host.querySelector('.ht-progress');
-    var playBtn = host.querySelector('.ht-play');
-    var chapterBtns = Array.prototype.slice.call(host.querySelectorAll('.ht-chapter'));
 
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var t = reduce ? 22.0 : 0, playing = !reduce, visible = true, last = null;
-    // Deep link / debugging: page.html#t=12.5 opens paused at that moment.
+    var t = reduce ? END : 0, visible = true, last = null;
+    // Deep link / debugging: page.html#t=12.5 opens frozen at that moment.
     var hashT = /(?:^#|&)t=([\d.]+)/.exec(location.hash);
-    if (hashT) { t = Math.min(parseFloat(hashT[1]), DURATION - 0.01); playing = false; }
+    var frozen = reduce || !!hashT;
+    if (hashT) t = Math.min(parseFloat(hashT[1]), END);
 
     function render() {
       items.forEach(function (it) {
@@ -312,61 +291,27 @@
         if (on !== x.on) { x.el.classList.toggle(x.cls, on); x.on = on; }
       });
       tweens.forEach(function (tw) { tw.fn(clamp01((t - tw.start) / tw.dur)); });
-      progress.style.width = (100 * t / DURATION) + '%';
-      var cur = 0;
-      CHAPTERS.forEach(function (c, i) { if (t >= c.t) cur = i; });
-      chapterBtns.forEach(function (bt, i) { bt.classList.toggle('is-current', i === cur); });
-    }
-
-    function seek(nt, instant) {
-      t = nt;
-      if (instant) {
-        host.classList.add('ht-instant');
-        render();
-        void host.offsetWidth; // flush styles so transitions are skipped
-        host.classList.remove('ht-instant');
-      } else {
-        render();
-      }
     }
 
     function frame(now) {
-      if (last !== null && playing && visible) {
-        t += Math.min(0.1, (now - last) / 1000);
-        if (t >= DURATION) { seek(0, true); } else { render(); }
+      if (last !== null && visible) {
+        t = Math.min(END, t + Math.min(0.1, (now - last) / 1000));
+        render();
       }
       last = now;
-      requestAnimationFrame(frame);
+      if (t < END) requestAnimationFrame(frame); // stop ticking once finished
     }
-
-    function setPlaying(p) {
-      playing = p;
-      host.classList.toggle('ht-paused', !p);
-      playBtn.setAttribute('aria-label', p ? 'Pause animation' : 'Play animation');
-      // If paused during the end fade, jump to the fully-built figure.
-      if (!p && t >= FADE_OUT[0]) seek(FADE_OUT[0] - 0.01, true);
-    }
-
-    playBtn.addEventListener('click', function () { setPlaying(!playing); });
-    chapterBtns.forEach(function (bt) {
-      bt.addEventListener('click', function () {
-        seek(CHAPTERS[+bt.getAttribute('data-i')].t, true);
-        setPlaying(true);
-      });
-    });
-    host.querySelector('.ht-track').addEventListener('click', function (e) {
-      if (e.target.classList.contains('ht-chapter')) return;
-      var r = this.getBoundingClientRect();
-      seek(clamp01((e.clientX - r.left) / r.width) * DURATION, true);
-    });
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.15 }).observe(host);
     }
 
-    setPlaying(playing);
-    seek(t, true);
-    requestAnimationFrame(frame);
+    // Initial state applied without transitions.
+    host.classList.add('ht-instant');
+    render();
+    void host.offsetWidth;
+    host.classList.remove('ht-instant');
+    if (!frozen) requestAnimationFrame(frame);
   }
 
   function boot() {
