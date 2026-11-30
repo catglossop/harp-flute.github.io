@@ -1,6 +1,31 @@
 // Route comparison selectors. Data comes from route_videos.js (window.ROUTE_VIDEOS).
 (function () {
+  // What the vehicle has to do on each route (shown in the route pickers).
+  // Routes missing here fall back to a cleaned-up version of the route name.
+  var ROUTE_LABELS = {
+    // Bench2Drive
+    "enter-actor-flow-004": "Merge into a dense flow of traffic",
+    "hazard-at-side-lane-002": "Pass cyclists riding in the side lane",
+    "merger-into-slow-traffic-v2-005": "Merge into slow-moving traffic",
+    "non-signalized-junction-right-turn-003": "Turn right at a stop sign, yielding to cross traffic",
+    "pedestrian-crossing-004": "Stop for pedestrians crossing the road",
+    "signalized-junction-left-turn-001": "Turn left at a traffic light, yielding to oncoming traffic",
+    "signalized-junction-right-turn-004": "Turn right at a traffic light",
+    "vehicle-turning-route-pedestrian-003": "Turn and wait for a pedestrian to cross",
+    // Fail2Drive
+    "generalization-custom-obstacles-1024": "Change lanes around an unusual obstacle",
+    "generalization-fully-blocked-1032": "Stop for a fully blocked road",
+    "generalization-hard-brake-1036": "Brake for a suddenly stopping car",
+    "generalization-image-on-object-1041": "Follow a car carrying a misleading image",
+    "generalization-obscured-stop-1046": "Stop at a partly hidden stop sign",
+    "generalization-pedestrian-other-blocker-1072": "Stop for a pedestrian stepping out from behind an obstacle",
+    "generalization-pedestrians-on-road-1085": "Watch for pedestrians walking on the road",
+    "generalization-right-of-way-1056": "Yield the right of way at an intersection",
+    "generalization-wall-1097": "Stop for the trick wall",
+  };
+
   function prettyRoute(route) {
+    if (ROUTE_LABELS[route]) return ROUTE_LABELS[route];
     var m = route.match(/^(generalization-)?(.*)-(\d+)$/);
     if (!m) return route;
     var name = m[2].replace(/-/g, " ");
