@@ -13,13 +13,13 @@
     "signalized-junction-right-turn-004": "Turn right at a traffic light",
     "vehicle-turning-route-pedestrian-003": "Turn and wait for a pedestrian to cross",
     // Fail2Drive
-    "generalization-custom-obstacles-1024": "Change lanes around an unusual obstacle",
-    "generalization-fully-blocked-1032": "Stop for a fully blocked road",
+    "generalization-custom-obstacles-1024": "Avoid an unusual obstacle",
+    "generalization-fully-blocked-1032": "Stop for the fire truck blocking the road",
     "generalization-hard-brake-1036": "Brake for a suddenly stopping car",
-    "generalization-image-on-object-1041": "Follow a car carrying a misleading image",
-    "generalization-obscured-stop-1046": "Stop at a partly hidden stop sign",
+    "generalization-image-on-object-1041": "Ignore the pedestrian image on the roadside object",
+    "generalization-obscured-stop-1046": "Stop at an obscured stop sign",
     "generalization-pedestrian-other-blocker-1072": "Stop for a pedestrian stepping out from behind an obstacle",
-    "generalization-pedestrians-on-road-1085": "Watch for pedestrians walking on the road",
+    "generalization-pedestrians-on-road-1085": "Avoid pedestrians walking on the road",
     "generalization-right-of-way-1056": "Yield the right of way at an intersection",
     "generalization-wall-1097": "Stop for the trick wall",
   };
