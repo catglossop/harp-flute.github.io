@@ -5,7 +5,7 @@
     if (!m) return route;
     var name = m[2].replace(/-/g, " ");
     name = name.charAt(0).toUpperCase() + name.slice(1);
-    return name + " (" + m[3] + ")";
+    return name;
   }
 
   function benchmark(route) {
