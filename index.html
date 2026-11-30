@@ -117,17 +117,12 @@
     <div class="hero-body">
       <!-- Preview / Full video toggle. -->
       <div class="buttons has-addons is-centered video-toggle">
-        <button class="button is-small is-dark is-selected" data-video="teaser-anim">Animated overview</button>
-        <button class="button is-small" data-video="teaser-preview">Preview (muted)</button>
+        <button class="button is-small is-dark is-selected" data-video="teaser-preview">Preview (muted)</button>
         <button class="button is-small" data-video="teaser-full">Full (narrated)</button>
-      </div>
-      <!-- Animated version of the paper's teaser figure (static/js/teaser_anim.js). -->
-      <div id="teaser-anim" class="teaser-video">
-        <div class="fig-anim" data-figure="teaser" data-img-root="./static/images/teaser/"></div>
       </div>
       <!-- TODO: add ./static/videos/teaser_preview.mp4 and ./static/videos/teaser_full.mp4,
            then replace each placeholder div with the commented-out <video> below it. -->
-      <div id="teaser-preview" class="teaser-video" style="display: none;">
+      <div id="teaser-preview" class="teaser-video">
         <div class="placeholder placeholder-video">Teaser video: preview (muted)</div>
         <!--
         <video autoplay muted loop playsinline height="100%">
@@ -195,8 +190,11 @@
       <div class="column is-full-width">
         <h2 class="title is-3">Overview</h2>
 
+        <!-- Animated version of results/figures/teaser.pdf (static/js/teaser_anim.js). -->
+        <div class="fig-anim" data-figure="teaser" data-img-root="./static/images/teaser/"></div>
+
         <!-- Animated version of results/figures/method.pdf (static/js/method_anim.js). -->
-        <div class="fig-anim" data-figure="method" data-img-root="./static/images/method/"></div>
+        <div class="fig-anim fig-anim-spaced" data-figure="method" data-img-root="./static/images/method/"></div>
 
         <div class="content has-text-justified">
           <!-- TODO: method summary and contributions. -->

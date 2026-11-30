@@ -9,6 +9,9 @@
   font-family: 'Google Sans', 'Noto Sans', sans-serif;
 }
 
+/* Breathing room between stacked figures. */
+.fig-anim + .fig-anim, .fig-anim-spaced { margin-top: 2.5rem; }
+
 .fig-anim .ht-stage {
   background: #fff;
   overflow-x: auto;
