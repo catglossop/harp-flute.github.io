@@ -65,7 +65,10 @@
   // ---------- player (plays once, then holds on the final frame) ----------
   function init(host, spec) {
     var root = host.getAttribute('data-img-root') || './static/images/';
-    host.innerHTML = '<div class="ht-stage">' + spec.build(root) + '</div>';
+    host.innerHTML = '<div class="ht-stage">' + spec.build(root) + '</div>' +
+      '<div class="ht-toolbar"><button type="button" class="ht-replay" aria-label="Replay animation">' +
+      '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor"/></svg>' +
+      '<span>Replay</span></button></div>';
     var END = spec.end;
 
     var svg = host.querySelector('svg');
@@ -78,10 +81,10 @@
     });
     var tweens = spec.tweens ? spec.tweens(svg) : [];
 
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var t = reduce ? END : 0, visible = true, last = null;
+    // Always autoplays for every visitor (it waits until the figure is on screen).
+    var t = 0, visible = true, last = null;
     var hashT = /(?:^#|&)t=([\d.]+)/.exec(location.hash);
-    var frozen = reduce || !!hashT;
+    var frozen = !!hashT;
     if (hashT) t = Math.min(parseFloat(hashT[1]), END);
 
     function render() {
@@ -96,6 +99,7 @@
       tweens.forEach(function (tw) { tw.fn(clamp01((t - tw.start) / tw.dur)); });
     }
 
+    var running = false;
     function frame(now) {
       if (last !== null && visible) {
         t = Math.min(END, t + Math.min(0.1, (now - last) / 1000));
@@ -103,7 +107,27 @@
       }
       last = now;
       if (t < END) requestAnimationFrame(frame); // stop ticking once finished
+      else { running = false; host.classList.add('ht-done'); }
     }
+    function start() {
+      if (running) return;
+      running = true; last = null;
+      host.classList.remove('ht-done');
+      requestAnimationFrame(frame);
+    }
+    function applyInstantly() {
+      host.classList.add('ht-instant');
+      render();
+      void host.offsetWidth; // flush styles so transitions are skipped
+      host.classList.remove('ht-instant');
+    }
+
+    // Replay: jump back to the start (no transitions) and play through again.
+    host.querySelector('.ht-replay').addEventListener('click', function () {
+      t = 0;
+      applyInstantly();
+      start();
+    });
 
     // Only advance while on screen, so the figure starts when scrolled to.
     if ('IntersectionObserver' in window) {
@@ -111,11 +135,9 @@
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.25 }).observe(host);
     }
 
-    host.classList.add('ht-instant');
-    render();
-    void host.offsetWidth;
-    host.classList.remove('ht-instant');
-    if (!frozen) requestAnimationFrame(frame);
+    applyInstantly();
+    if (!frozen && t < END) start();
+    else host.classList.add('ht-done');
   }
 
   function whenReady(fn) {
