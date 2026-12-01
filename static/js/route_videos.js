@@ -93,6 +93,19 @@ window.ROUTE_VIDEOS = {
       }
     },
     {
+      "route": "generalization-pedestrians-on-road-1085",
+      "base": {
+        "src": "./static/videos/routes/generalization-pedestrians-on-road-1085__base_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-cglossop__attempt-2.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/generalization-pedestrians-on-road-1085__harp_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-celine__attempt-1.mp4"
+      }
+    },
+    {
       "route": "generalization-right-of-way-1056",
       "base": {
         "src": "./static/videos/routes/generalization-right-of-way-1056__base_mixed.mp4",
@@ -202,6 +215,314 @@ window.ROUTE_VIDEOS = {
         "src": "./static/videos/routes/vehicle-turning-route-pedestrian-003__base_mixed.mp4",
         "ds": 100.0,
         "source": "DS100.0__seed0__everyframe-cglossop__attempt-2.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/vehicle-turning-route-pedestrian-003__harp_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-celine__attempt-1.mp4"
+      }
+    }
+  ],
+  "baselines": [
+    {
+      "route": "enter-actor-flow-004",
+      "residual": {
+        "src": "./static/videos/routes/enter-actor-flow-004__residual_mixed.mp4",
+        "ds": 60.0,
+        "source": "DS060.0__seed0__everyframe-cglossop__attempt-2.mp4"
+      },
+      "yay": {
+        "src": "./static/videos/routes/enter-actor-flow-004__yay_mixed.mp4",
+        "ds": 60.0,
+        "source": "DS060.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/enter-actor-flow-004__harp_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed1__everyframe-celine__attempt-1.mp4"
+      }
+    },
+    {
+      "route": "generalization-custom-obstacles-1024",
+      "residual": {
+        "src": "./static/videos/routes/generalization-custom-obstacles-1024__residual_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "yay": {
+        "src": "./static/videos/routes/generalization-custom-obstacles-1024__yay_mixed.mp4",
+        "ds": 7.8,
+        "source": "DS007.8__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/generalization-custom-obstacles-1024__harp_mixed.mp4",
+        "ds": 54.5,
+        "source": "DS054.5__seed0__everyframe-cglossop__attempt-1.mp4"
+      }
+    },
+    {
+      "route": "generalization-fully-blocked-1032",
+      "residual": {
+        "src": "./static/videos/routes/generalization-fully-blocked-1032__residual_mixed.mp4",
+        "ds": 28.1,
+        "source": "DS028.1__seed0__everyframe-cglossop__attempt-2.mp4"
+      },
+      "yay": {
+        "src": "./static/videos/routes/generalization-fully-blocked-1032__yay_mixed.mp4",
+        "ds": 36.0,
+        "source": "DS036.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/generalization-fully-blocked-1032__harp_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-celine__attempt-1-1795636501953497029.mp4"
+      }
+    },
+    {
+      "route": "generalization-hard-brake-1036",
+      "residual": {
+        "src": "./static/videos/routes/generalization-hard-brake-1036__residual_mixed.mp4",
+        "ds": 30.2,
+        "source": "DS030.2__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "yay": {
+        "src": "./static/videos/routes/generalization-hard-brake-1036__yay_mixed.mp4",
+        "ds": 60.0,
+        "source": "DS060.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/generalization-hard-brake-1036__harp_mixed.mp4",
+        "ds": 60.0,
+        "source": "DS060.0__seed0__everyframe-celine__attempt-1-1795651586496856120.mp4"
+      }
+    },
+    {
+      "route": "generalization-image-on-object-1041",
+      "residual": {
+        "src": "./static/videos/routes/generalization-image-on-object-1041__residual_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "yay": {
+        "src": "./static/videos/routes/generalization-image-on-object-1041__yay_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/generalization-image-on-object-1041__harp_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-celine__attempt-1.mp4"
+      }
+    },
+    {
+      "route": "generalization-obscured-stop-1046",
+      "residual": {
+        "src": "./static/videos/routes/generalization-obscured-stop-1046__residual_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "yay": {
+        "src": "./static/videos/routes/generalization-obscured-stop-1046__yay_mixed.mp4",
+        "ds": 80.0,
+        "source": "DS080.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/generalization-obscured-stop-1046__harp_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-celine__attempt-1.mp4"
+      }
+    },
+    {
+      "route": "generalization-pedestrian-other-blocker-1072",
+      "residual": {
+        "src": "./static/videos/routes/generalization-pedestrian-other-blocker-1072__residual_mixed.mp4",
+        "ds": 50.0,
+        "source": "DS050.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "yay": {
+        "src": "./static/videos/routes/generalization-pedestrian-other-blocker-1072__yay_mixed.mp4",
+        "ds": 50.0,
+        "source": "DS050.0__seed0__everyframe-cglossop__attempt-3.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/generalization-pedestrian-other-blocker-1072__harp_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      }
+    },
+    {
+      "route": "generalization-pedestrians-on-road-1085",
+      "residual": {
+        "src": "./static/videos/routes/generalization-pedestrians-on-road-1085__residual_mixed.mp4",
+        "ds": 12.5,
+        "source": "DS012.5__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "yay": {
+        "src": "./static/videos/routes/generalization-pedestrians-on-road-1085__yay_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/generalization-pedestrians-on-road-1085__harp_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-celine__attempt-1.mp4"
+      }
+    },
+    {
+      "route": "generalization-right-of-way-1056",
+      "residual": {
+        "src": "./static/videos/routes/generalization-right-of-way-1056__residual_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "yay": {
+        "src": "./static/videos/routes/generalization-right-of-way-1056__yay_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/generalization-right-of-way-1056__harp_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed1__everyframe-celine__attempt-2.mp4"
+      }
+    },
+    {
+      "route": "generalization-wall-1097",
+      "residual": {
+        "src": "./static/videos/routes/generalization-wall-1097__residual_mixed.mp4",
+        "ds": 38.4,
+        "source": "DS038.4__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "yay": {
+        "src": "./static/videos/routes/generalization-wall-1097__yay_mixed.mp4",
+        "ds": 65.0,
+        "source": "DS065.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/generalization-wall-1097__harp_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed2__qwen27b-percall-celine__attempt-1.mp4"
+      }
+    },
+    {
+      "route": "hazard-at-side-lane-002",
+      "residual": {
+        "src": "./static/videos/routes/hazard-at-side-lane-002__residual_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "yay": {
+        "src": "./static/videos/routes/hazard-at-side-lane-002__yay_mixed.mp4",
+        "ds": 36.0,
+        "source": "DS036.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/hazard-at-side-lane-002__harp_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-celine__attempt-1.mp4"
+      }
+    },
+    {
+      "route": "merger-into-slow-traffic-v2-005",
+      "residual": {
+        "src": "./static/videos/routes/merger-into-slow-traffic-v2-005__residual_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-cglossop__attempt-2.mp4"
+      },
+      "yay": {
+        "src": "./static/videos/routes/merger-into-slow-traffic-v2-005__yay_mixed.mp4",
+        "ds": 45.5,
+        "source": "DS045.5__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/merger-into-slow-traffic-v2-005__harp_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-celine__attempt-1-1795636501954837424.mp4"
+      }
+    },
+    {
+      "route": "non-signalized-junction-right-turn-003",
+      "residual": {
+        "src": "./static/videos/routes/non-signalized-junction-right-turn-003__residual_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "yay": {
+        "src": "./static/videos/routes/non-signalized-junction-right-turn-003__yay_mixed.mp4",
+        "ds": 28.4,
+        "source": "DS028.4__seed0__everyframe-cglossop__attempt-2.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/non-signalized-junction-right-turn-003__harp_mixed.mp4",
+        "ds": 60.0,
+        "source": "DS060.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      }
+    },
+    {
+      "route": "pedestrian-crossing-004",
+      "residual": {
+        "src": "./static/videos/routes/pedestrian-crossing-004__residual_mixed.mp4",
+        "ds": 37.3,
+        "source": "DS037.3__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "yay": {
+        "src": "./static/videos/routes/pedestrian-crossing-004__yay_mixed.mp4",
+        "ds": 80.0,
+        "source": "DS080.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/pedestrian-crossing-004__harp_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      }
+    },
+    {
+      "route": "signalized-junction-left-turn-001",
+      "residual": {
+        "src": "./static/videos/routes/signalized-junction-left-turn-001__residual_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "yay": {
+        "src": "./static/videos/routes/signalized-junction-left-turn-001__yay_mixed.mp4",
+        "ds": 60.0,
+        "source": "DS060.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/signalized-junction-left-turn-001__harp_mixed.mp4",
+        "ds": 60.0,
+        "source": "DS060.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      }
+    },
+    {
+      "route": "signalized-junction-right-turn-004",
+      "residual": {
+        "src": "./static/videos/routes/signalized-junction-right-turn-004__residual_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-cglossop__attempt-2.mp4"
+      },
+      "yay": {
+        "src": "./static/videos/routes/signalized-junction-right-turn-004__yay_mixed.mp4",
+        "ds": 42.0,
+        "source": "DS042.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/signalized-junction-right-turn-004__harp_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-celine__attempt-1-1795636501952779963.mp4"
+      }
+    },
+    {
+      "route": "vehicle-turning-route-pedestrian-003",
+      "residual": {
+        "src": "./static/videos/routes/vehicle-turning-route-pedestrian-003__residual_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-cglossop__attempt-1.mp4"
+      },
+      "yay": {
+        "src": "./static/videos/routes/vehicle-turning-route-pedestrian-003__yay_mixed.mp4",
+        "ds": 80.0,
+        "source": "DS080.0__seed0__everyframe-cglossop__attempt-1.mp4"
       },
       "harp": {
         "src": "./static/videos/routes/vehicle-turning-route-pedestrian-003__harp_mixed.mp4",
