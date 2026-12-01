@@ -9,7 +9,8 @@ Source layout:  <videos>/[for_policy_comparison/]<route>/<method>/<policy>/DSxxx
 
 Writes compressed clips to static/videos/routes/ and a manifest to static/js/route_videos.js.
 
-Section 1 (base vs HARP+FLUTE, mixed policy only): routes outside for_policy_comparison.
+Section 1 (base vs HARP+FLUTE, mixed policy only): routes outside for_policy_comparison,
+plus the for_policy_comparison routes listed in EXTRA_BASE_VS_HARP.
 Section 2 (pi05 vs SteerVLA vs mixed, all with HARP+FLUTE): every route.
 
 When a folder has several runs, the one with the highest driving score is used
@@ -25,6 +26,8 @@ REPO = Path(__file__).resolve().parent.parent
 OUT_DIR = REPO / "static" / "videos" / "routes"
 MANIFEST = REPO / "static" / "js" / "route_videos.js"
 POLICY_COMPARISON_DIR = "for_policy_comparison"
+# for_policy_comparison routes that also appear in section 1 (balances Bench2Drive / Fail2Drive).
+EXTRA_BASE_VS_HARP = {"generalization-custom-obstacles-1024", "generalization-obscured-stop-1046"}
 DS_RE = re.compile(r"^DS(\d+(?:\.\d+)?)__")
 
 
@@ -70,7 +73,8 @@ def main(videos: Path):
     extra_routes = sorted(d for d in (videos / POLICY_COMPARISON_DIR).iterdir() if d.is_dir())
 
     base_vs_harp = []
-    for d in main_routes:
+    section1 = main_routes + [d for d in extra_routes if d.name in EXTRA_BASE_VS_HARP]
+    for d in sorted(section1, key=lambda p: p.name):
         base = entry(d, "base", "mixed", d.name, "base_mixed")
         harp = entry(d, "BoN+HARP", "mixed", d.name, "harp_mixed")
         if base and harp:
