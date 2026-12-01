@@ -118,6 +118,11 @@
       { key: "base", label: "Base (mixed)" },
       { key: "harp", label: "HARP + FLUTE (mixed)" },
     ], "generalization-wall-1097");
+    setup("baseline-select", "baseline-videos", data.baselines || [], [
+      { key: "residual", label: "Residual RL (mixed)" },
+      { key: "yay", label: "YAY Robot (mixed)" },
+      { key: "harp", label: "HARP + FLUTE (mixed)" },
+    ], "generalization-wall-1097");
     setup("policy-select", "policy-videos", data.policies, [
       { key: "pi05", label: "π0.5", tex: "\\pi^{\\text{AD}}_{0.5}" },
       { key: "steervla", label: "SteerVLA" },
