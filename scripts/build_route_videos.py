@@ -51,7 +51,8 @@ def pick(folder: Path):
 
 def encode(src: Path, name: str) -> str:
     dst = OUT_DIR / f"{name}.mp4"
-    if not dst.exists():
+    # (Re-)encode when the clip is missing or its source video has been replaced since.
+    if not dst.exists() or src.stat().st_mtime > dst.stat().st_mtime:
         subprocess.run(
             ["ffmpeg", "-y", "-v", "error", "-i", str(src), "-an",
              "-vf", "scale=720:-2,fps=15", "-c:v", "libx264", "-preset", "slow",
