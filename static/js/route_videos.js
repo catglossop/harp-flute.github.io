@@ -15,6 +15,19 @@ window.ROUTE_VIDEOS = {
       }
     },
     {
+      "route": "generalization-custom-obstacles-1024",
+      "base": {
+        "src": "./static/videos/routes/generalization-custom-obstacles-1024__base_mixed.mp4",
+        "ds": 65.0,
+        "source": "DS065.0__seed0__everyframe-cglossop__attempt-2.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/generalization-custom-obstacles-1024__harp_mixed.mp4",
+        "ds": 54.5,
+        "source": "DS054.5__seed0__everyframe-cglossop__attempt-1.mp4"
+      }
+    },
+    {
       "route": "generalization-fully-blocked-1032",
       "base": {
         "src": "./static/videos/routes/generalization-fully-blocked-1032__base_mixed.mp4",
@@ -49,6 +62,19 @@ window.ROUTE_VIDEOS = {
       },
       "harp": {
         "src": "./static/videos/routes/generalization-image-on-object-1041__harp_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-celine__attempt-1.mp4"
+      }
+    },
+    {
+      "route": "generalization-obscured-stop-1046",
+      "base": {
+        "src": "./static/videos/routes/generalization-obscured-stop-1046__base_mixed.mp4",
+        "ds": 100.0,
+        "source": "DS100.0__seed0__everyframe-cglossop__attempt-2.mp4"
+      },
+      "harp": {
+        "src": "./static/videos/routes/generalization-obscured-stop-1046__harp_mixed.mp4",
         "ds": 100.0,
         "source": "DS100.0__seed0__everyframe-celine__attempt-1.mp4"
       }
