@@ -326,13 +326,26 @@
             Notably the gains of HARP and FLUTE in combination are larger than their individual gains, demonstrating their complementary nature.
           </p>
         </div>
-        <!-- Animated Bench2Drive results (static/js/results_anim.js). -->
-        <div class="fig-anim fig-anim-chart" data-figure="results-bc"></div>
         <div class="field route-picker">
           <label class="label" for="base-harp-select">Route</label>
           <div class="select is-rounded"><select id="base-harp-select"></select></div>
         </div>
         <div id="base-harp-videos" class="columns route-videos"></div>
+
+        <!-- Driving-score results: BC baselines vs. HARP + FLUTE (static/js/results_anim.js). -->
+        <div class="results-charts">
+          <div class="columns">
+            <div class="column">
+              <p class="results-chart-title">Bench2Drive <span>(challenging subset)</span></p>
+              <div class="fig-anim fig-anim-chart" data-figure="results-bc-b2d"></div>
+            </div>
+            <div class="column">
+              <p class="results-chart-title">Fail2Drive <span>(unseen subset)</span></p>
+              <div class="fig-anim fig-anim-chart" data-figure="results-bc-f2d"></div>
+            </div>
+          </div>
+          <div class="results-legend" data-legend="bc"></div>
+        </div>
 
         <h3 class="title is-4">HARP + FLUTE vs. Residual RL and YAY Robot</h3>
         <div class="content has-text-justified">
@@ -341,13 +354,26 @@
             The driving score (DS) of each rollout is shown above its video.
           </p>
         </div>
-        <!-- Animated Bench2Drive results vs. autonomous-improvement baselines (static/js/results_anim.js). -->
-        <div class="fig-anim fig-anim-chart" data-figure="results-auto"></div>
         <div class="field route-picker">
           <label class="label" for="baseline-select">Route</label>
           <div class="select is-rounded"><select id="baseline-select"></select></div>
         </div>
         <div id="baseline-videos" class="columns route-videos"></div>
+
+        <!-- Driving-score results: autonomous-improvement baselines vs. HARP + FLUTE (static/js/results_anim.js). -->
+        <div class="results-charts">
+          <div class="columns">
+            <div class="column">
+              <p class="results-chart-title">Bench2Drive <span>(challenging subset)</span></p>
+              <div class="fig-anim fig-anim-chart" data-figure="results-auto-b2d"></div>
+            </div>
+            <div class="column">
+              <p class="results-chart-title">Fail2Drive <span>(unseen subset)</span></p>
+              <div class="fig-anim fig-anim-chart" data-figure="results-auto-f2d"></div>
+            </div>
+          </div>
+          <div class="results-legend" data-legend="auto"></div>
+        </div>
 
         <h3 class="title is-4">Comparing Policies with HARP + FLUTE</h3>
         <div class="content has-text-justified">
