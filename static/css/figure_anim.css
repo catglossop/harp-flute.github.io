@@ -116,3 +116,14 @@
 .fig-anim.ht-done .ht-replay { opacity: 1; color: #444; }
 .fig-anim .ht-replay:hover { opacity: 1; color: #222; background: #f4f4f4; }
 .fig-anim .ht-replay:focus-visible { outline: 2px solid #3d85c6; outline-offset: 2px; opacity: 1; }
+
+/* Charts sit inside the text column instead of breaking out like the overview figure. */
+.fig-anim.fig-anim-chart {
+  width: auto;
+  margin: 0.5rem 0 1.75rem;
+  transform: none;
+}
+.fig-anim.fig-anim-chart .ht-svg { margin: 0 auto; }
+@media (max-width: 720px) {
+  .fig-anim.fig-anim-chart .ht-svg { width: 100%; max-width: 100%; }
+}
