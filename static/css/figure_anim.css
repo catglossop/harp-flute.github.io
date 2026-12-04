@@ -127,3 +127,28 @@
 @media (max-width: 720px) {
   .fig-anim.fig-anim-chart .ht-svg { width: 100%; max-width: 100%; }
 }
+
+/* Results charts: B2D / F2D pair after each video section, with one shared legend. */
+.results-charts { margin: 1.5rem 0 3rem; }
+.results-charts .columns { margin-bottom: 0; }
+.results-chart-title {
+  text-align: center;
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 0.25rem;
+}
+.results-chart-title span { font-weight: 400; color: #777; }
+.results-charts .fig-anim.fig-anim-chart { margin: 0; }
+.results-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-size: 14px;
+  color: #333;
+}
+.results-legend-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.results-legend-item.is-ours { font-weight: 700; }
+.results-legend-swatch { width: 14px; height: 14px; border: 2.5px solid; border-radius: 2px; }
