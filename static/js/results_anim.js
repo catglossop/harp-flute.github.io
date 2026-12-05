@@ -2,10 +2,13 @@
  * Animated driving-score bar charts, rebuilt from
  *   results/figures/v3/bc_vs_finetune_b2d_v3.pdf  (Bench2Drive subset)
  *   results/figures/v3/bc_vs_finetune_f2d_v3.pdf  (Fail2Drive subset)
+ *   results/figures/base_vs_harp_b2d.pdf          (policy comparison, Bench2Drive)
+ *   results/figures/v3/base_vs_harp_f2d.pdf       (policy comparison, Fail2Drive)
  * Uses the engine in figure_anim.js. Figures (each plays once when scrolled into view):
  *   results-bc-b2d, results-bc-f2d       BC baselines vs. HARP + FLUTE
  *   results-auto-b2d, results-auto-f2d   autonomous-improvement baselines vs. HARP + FLUTE
- * plus a shared HTML legend: <div class="results-legend" data-legend="bc|auto"></div>
+ *   results-policy-b2d, results-policy-f2d   pi0.5 / SteerVLA / pi0.5-SteerVLA, base vs. HARP (+ FLUTE)
+ * plus a shared HTML legend: <div class="results-legend" data-legend="bc|auto|policy"></div>
  *
  * Bar values and deltas are printed on the PDFs; error-bar half-widths were measured off
  * the renders. Bar names come from the F2D legend (both figures share colours).
@@ -30,6 +33,9 @@
     'HARP + FLUTE (Ours)': { fill: '#631563', line: '#2e0b2e', ours: true },
   };
 
+  // pi^AD_0.5 as SVG text (superscript AD stacked over subscript 0.5).
+  var PI05 = 'π<tspan dy="-13" font-size="17">AD</tspan><tspan dx="-25" dy="24" font-size="17">0.5</tspan><tspan dy="-11"></tspan>';
+
   var DATA = {
     b2d: {
       bc: { title: 'BC', bars: [
@@ -42,6 +48,14 @@
       auto: { title: 'Auto. Improv.', bars: [
         { name: 'YAY Robot', v: 62.9, err: 1.75, delta: -5.6 },
         { name: 'Residual RL', v: 74.7, err: 8.3, delta: 6.2 },
+      ] },
+      pi05: { title: PI05, plain: 'pi0.5', baseline: 62.6, bars: [
+        { name: 'Base', v: 62.6, err: 4.65 },
+        { name: 'HARP (Ours)', v: 67.0, err: 7.1, delta: 4.4, bold: true },
+      ] },
+      steer: { title: 'SteerVLA', baseline: 62.9, bars: [
+        { name: 'Base', v: 62.9, err: 4.85 },
+        { name: 'HARP (Ours)', v: 72.1, err: 7.95, delta: 9.2, bold: true },
       ] },
       harp: { title: 'HARP + FLUTE', baseline: 68.5, bars: [
         { name: 'Base', v: 68.5, err: 9.5 },
@@ -59,6 +73,14 @@
       auto: { title: 'Auto. Improv.', bars: [
         { name: 'YAY Robot', v: 48.1, err: 4.7, delta: -15.4 },
         { name: 'Residual RL', v: 59.7, err: 8.15, delta: -3.8 },
+      ] },
+      pi05: { title: PI05, plain: 'pi0.5', baseline: 31.1, bars: [
+        { name: 'Base', v: 31.1, err: 2.55 },
+        { name: 'HARP (Ours)', v: 46.5, err: 4.65, delta: 15.4, bold: true },
+      ] },
+      steer: { title: 'SteerVLA', baseline: 52.6, bars: [
+        { name: 'Base', v: 52.6, err: 1.85 },
+        { name: 'HARP (Ours)', v: 48.2, err: 3.95, delta: -4.4, bold: true },
       ] },
       harp: { title: 'HARP + FLUTE', baseline: 63.5, bars: [
         { name: 'Base', v: 63.5, err: 4.2 },
@@ -140,17 +162,30 @@
 
   function describe(bench, groups) {
     return 'Bar chart of driving score on the ' + bench + ' subset. ' + groups.map(function (gr) {
-      return gr.title + ': ' + gr.bars.map(function (b) {
+      return (gr.plain || gr.title) + ': ' + gr.bars.map(function (b) {
         return b.name.replace(' (Ours)', '') + ' ' + b.v.toFixed(1) + (b.delta ? ' (' + (b.delta > 0 ? '+' : '') + b.delta.toFixed(1) + ')' : '');
       }).join(', ');
     }).join('. ') + '.';
   }
 
   var BENCH = { b2d: 'Bench2Drive', f2d: 'Fail2Drive' };
-  var SECTIONS = { bc: ['bc', 'harp'], auto: ['auto', 'harp'] };
+  // Each section lists its groups; [key, title] overrides a group's title for that section.
+  var SECTIONS = {
+    bc: ['bc', 'harp'],
+    auto: ['auto', 'harp'],
+    policy: ['pi05', 'steer', ['harp', PI05 + '-SteerVLA', 'pi0.5-SteerVLA']],
+  };
+  function sectionGroups(sec, b) {
+    return SECTIONS[sec].map(function (k) {
+      if (typeof k === 'string') return DATA[b][k];
+      var gr = Object.assign({}, DATA[b][k[0]]);
+      gr.title = k[1]; gr.plain = k[2];
+      return gr;
+    });
+  }
   Object.keys(SECTIONS).forEach(function (sec) {
     Object.keys(BENCH).forEach(function (b) {
-      var groups = SECTIONS[sec].map(function (k) { return DATA[b][k]; });
+      var groups = sectionGroups(sec, b);
       var c = chart(groups, describe(BENCH[b], groups));
       F.define('results-' + sec + '-' + b, { end: c.end, build: function () { return c.svg; } });
     });
@@ -161,8 +196,9 @@
     Array.prototype.forEach.call(document.querySelectorAll('.results-legend[data-legend]'), function (el) {
       var sec = el.getAttribute('data-legend'), seen = {}, html = '';
       ['b2d', 'f2d'].forEach(function (b) {
-        (SECTIONS[sec] || []).forEach(function (k) {
-          DATA[b][k].bars.forEach(function (bar) { seen[bar.name] = true; });
+        if (!SECTIONS[sec]) return;
+        sectionGroups(sec, b).forEach(function (gr) {
+          gr.bars.forEach(function (bar) { seen[bar.name] = true; });
         });
       });
       Object.keys(STYLE).forEach(function (name) {
