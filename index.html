@@ -160,7 +160,7 @@
         <div class="content has-text-justified">
           <p>
             Real-world robot policies must operate in unseen settings and perform tasks beyond
-            the support of their pretraining data. While scaling up pretraining has enabled broadly
+            the support of their training data. While scaling up pretraining has enabled broadly
             capable robot policies, learning autonomously from experience allows policies to continually
             improve as they encounter new scenarios. A central challenge to achieving this is incorporating
             prior knowledge into the learning process, allowing robots to interpret their mistakes and
@@ -171,12 +171,12 @@
             decisions led to successful outcomes, caused failures, or introduced risks even when no failure occurred.
             This feedback is converted into subtask-level corrections, aligned with an overall task strategy. These
             corrections supervise ongoing updates to a high-level policy, improving its ability to guide the
-            language-conditioned policy through subsequent interactions. To incorporate prior-knowledge guidance
-            at inference time, we apply best-of-N using a VLM-based <strong>foresight</strong> critic, which we term
+            language-conditioned low-level policy through subsequent interactions. To incorporate prior-knowledge guidance
+            at inference time, we apply best-of-<span class="tex" data-tex="N">N</span> using a VLM-based <strong>foresight</strong> critic, which we term
             FLUTE, that judges the policy's outputs and selects the most promising candidate. We instantiate
-            HARP and FLUTE for autonomous driving. Combined, they yield a <strong>7.7% improvement</strong>
+            HARP and FLUTE for autonomous driving. Combined, they yield a <strong>8.5% improvement</strong>
             over the base policy in driving performance on a challenging subset of the Bench2Drive benchmark and a
-            <strong>19.4% improvement</strong> on a subset of the Fail2Drive benchmark.
+            <strong>17.5% improvement</strong> on a subset of the Fail2Drive benchmark.
           </p>
         </div>
       </div>
