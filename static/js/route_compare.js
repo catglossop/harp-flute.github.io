@@ -20,8 +20,19 @@
     "generalization-obscured-stop-1046": "Stop at an obscured stop sign",
     "generalization-pedestrian-other-blocker-1072": "Stop for a pedestrian stepping out from behind an obstacle",
     "generalization-pedestrians-on-road-1085": "Avoid pedestrians walking on the road",
-    "generalization-right-of-way-1056": "Yield the right of way at an intersection",
     "generalization-wall-1097": "Stop for the trick wall",
+  };
+
+  var BASE_HARP_COMMENTARY = {
+    "enter-actor-flow-004": "The base policy aggressively accelerates into the turn and collides with a vehicle. With HARP + FLUTE, the vehicle approaches the intersection more carefully, avoiding possible collisions.",
+    "merger-into-slow-traffic-v2-005": "The base policy completely misses the merge, while HARP + FLUTE introduces new lane-changing modes into the policy and selects them at test-time.",
+    "non-signalized-junction-right-turn-003": "The base policy does not perceive the car in the dark intersection and collides. After applying HARP + FLUTE, the policy times the turn more precisely and avoids a collision.",
+    "pedestrian-crossing-004": "The base policy does not sufficiently stop before the intersection due to the absence of a physical stop sign. After applying HARP + FLUTE, the policy heeds the stop signal on the road and appropriately obeys traffic rules.",
+    "generalization-custom-obstacles-1024": "While HARP + FLUTE receives a lower score on this route, the behavior is safer than the base policy; while the base policy collides with an obstacle, HARP + FLUTE opts to wait for a gap in traffic to avoid a collision.",
+    "generalization-fully-blocked-1032": "HARP introduces new stopping modes to the policy. At test-time, FLUTE selects these modes, allowing the vehicle to safely stop while the base policy collides.",
+    "generalization-image-on-object-1041": "While the base policy is tricked by the pedestrian image on the roadside object, HARP + FLUTE properly continues within the lane and finishes the route.",
+    "generalization-pedestrian-other-blocker-1072": "The base policy collides with a child pedestrian stepping out from behind a visual obstacle. Even though the proper subtask is proposed by the high-level policy, the low-level policy does not follow this instruction in time. With HARP + FLUTE applied, the policy decelerates sooner and avoids a collision.",
+    "generalization-wall-1097": "HARP introduces new stopping modes to the policy. At test-time, FLUTE selects these modes, allowing the vehicle to safely stop while the base policy collides.",
   };
 
   function prettyRoute(route) {
@@ -92,15 +103,22 @@
     return col;
   }
 
-  function setup(selectId, targetId, rows, cells, defaultRoute) {
+  function setup(selectId, targetId, rows, cells, defaultRoute, commentary) {
     var select = document.getElementById(selectId);
     var target = document.getElementById(targetId);
     if (!select || !target) return;
+    rows = rows.filter(function (row) { return row.route !== "generalization-right-of-way-1056"; });
+    if (!rows.length) return;
     fillSelect(select, rows);
     function render() {
       var row = rows[select.value];
       target.innerHTML = "";
       cells.forEach(function (c) { target.appendChild(videoCell(c, row[c.key])); });
+      if (commentary) {
+        var note = BASE_HARP_COMMENTARY[row.route];
+        commentary.hidden = !note;
+        commentary.textContent = note || "";
+      }
     }
     select.addEventListener("change", render);
     var defaultIdx = rows.findIndex(function (r) { return r.route === defaultRoute; });
@@ -115,13 +133,13 @@
     var data = window.ROUTE_VIDEOS;
     if (!data) return;
     setup("base-harp-select", "base-harp-videos", data.baseVsHarp, [
-      { key: "base", label: "Base (mixed)" },
-      { key: "harp", label: "HARP + FLUTE (mixed)" },
-    ], "generalization-wall-1097");
+      { key: "base", label: "Base" },
+      { key: "harp", label: "HARP + FLUTE" },
+    ], "generalization-wall-1097", document.getElementById("base-harp-commentary"));
     setup("baseline-select", "baseline-videos", data.baselines || [], [
       { key: "residual", label: "Residual RL (mixed)" },
       { key: "yay", label: "YAY Robot (mixed)" },
-      { key: "harp", label: "HARP + FLUTE (mixed)" },
+      { key: "harp", label: "HARP + FLUTE" },
     ], "generalization-wall-1097");
     setup("policy-select", "policy-videos", data.policies, [
       { key: "pi05", label: "π0.5", tex: "\\pi^{\\text{AD}}_{0.5}" },
