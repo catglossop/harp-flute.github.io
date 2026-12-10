@@ -143,8 +143,12 @@ body {
   font-style: italic;
 }
 
-.video-toggle {
-  margin-bottom: 1rem !important;
+.teaser-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
 }
 
 /* Placeholder boxes for figures/videos not yet added. Delete once filled in. */

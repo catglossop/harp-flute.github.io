@@ -119,29 +119,10 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <!-- Preview / Full video toggle. -->
-      <div class="buttons has-addons is-centered video-toggle">
-        <button class="button is-small is-dark is-selected" data-video="teaser-preview">Preview (muted)</button>
-        <button class="button is-small" data-video="teaser-full">Full (narrated)</button>
-      </div>
-      <!-- TODO: add ./static/videos/teaser_preview.mp4 and ./static/videos/teaser_full.mp4,
-           then replace each placeholder div with the commented-out <video> below it. -->
-      <div id="teaser-preview" class="teaser-video">
-        <div class="placeholder placeholder-video">Teaser video: preview (muted)</div>
-        <!--
-        <video autoplay muted loop playsinline height="100%">
-          <source src="./static/videos/teaser_preview.mp4" type="video/mp4">
-        </video>
-        -->
-      </div>
-      <div id="teaser-full" class="teaser-video" style="display: none;">
-        <div class="placeholder placeholder-video">Teaser video: full (narrated)</div>
-        <!--
-        <video controls playsinline height="100%">
-          <source src="./static/videos/teaser_full.mp4" type="video/mp4">
-        </video>
-        -->
-      </div>
+      <video id="teaser" class="teaser-video" controls autoplay muted loop playsinline preload="metadata"
+             poster="./static/images/harp_video_poster.jpg">
+        <source src="./static/videos/harp_video.mp4" type="video/mp4">
+      </video>
       <!-- TODO: one-line tagline. -->
       <h2 class="subtitle has-text-centered">
         <span class="method-name">HARP</span> [one-line tagline goes here].

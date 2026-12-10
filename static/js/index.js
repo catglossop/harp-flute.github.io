@@ -38,14 +38,6 @@ $(document).ready(function() {
     	});
     }
 
-    // Preview / Full teaser video toggle.
-    $(".video-toggle .button").click(function() {
-      $(".video-toggle .button").removeClass("is-dark is-selected");
-      $(this).addClass("is-dark is-selected");
-      $(".teaser-video").hide().find("video").each(function() { this.pause(); });
-      $("#" + $(this).data("video")).show();
-    });
-
     bulmaSlider.attach();
 
 })
